@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pro Calculator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #000000, #1a1a1a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Calculator Box */
+.calculator {
+  width: 320px;
+  background: #0b0b0b;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+}
+
+/* Display */
+#display {
+  width: 100%;
+  height: 70px;
+  background: #000;
+  border: none;
+  border-radius: 12px;
+  color: #00ffcc;
+  font-size: 32px;
+  padding: 15px;
+  text-align: right;
+  margin-bottom: 15px;
+}
+
+/* Buttons Grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Button Style */
+button {
+  height: 60px;
+  font-size: 20px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+/* Button Types */
+.btn-number {
+  background: #1f1f1f;
+  color: #ffffff;
+}
+
+.btn-operator {
+  background: #ff9f0a;
+  color: #000;
+  font-weight: bold;
+}
+
+.btn-equal {
+  background: linear-gradient(135deg, #00ffcc, #00bfa5);
+  color: #000;
+  grid-column: span 2;
+}
+
+.btn-clear {
+  background: #ff3b30;
+  color: #fff;
+}
+
+.btn-number:hover,
+.btn-operator:hover,
+.btn-equal:hover,
+.btn-clear:hover {
+  filter: brightness(1.2);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <input type="text" id="display" disabled>
+
+  <div class="buttons">
+    <button class="btn-clear" onclick="clearAll()">AC</button>
+    <button class="btn-number" onclick="del()">⌫</button>
+    <button class="btn-operator" onclick="add('/')">÷</button>
+    <button class="btn-operator" onclick="add('*')">×</button>
+
+    <button class="btn-number" onclick="add('7')">7</button>
+    <button class="btn-number" onclick="add('8')">8</button>
+    <button class="btn-number" onclick="add('9')">9</button>
+    <button class="btn-operator" onclick="add('-')">−</button>
+
+    <button class="btn-number" onclick="add('4')">4</button>
+    <button class="btn-number" onclick="add('5')">5</button>
+    <button class="btn-number" onclick="add('6')">6</button>
+    <button class="btn-operator" onclick="add('+')">+</button>
+
+    <button class="btn-number" onclick="add('1')">1</button>
+    <button class="btn-number" onclick="add('2')">2</button>
+    <button class="btn-number" onclick="add('3')">3</button>
+    <button class="btn-equal" onclick="calculate()">=</button>
+
+    <button class="btn-number" onclick="add('0')">0</button>
+    <button class="btn-number" onclick="add('.')">.</button>
+  </div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function add(value) {
+  display.value += value;
+}
+
+function clearAll() {
+  display.value = "";
+}
+
+function del() {
+  display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+  try {
+    display.value = eval(display.value);
+  } catch {
+    display.value = "Error";
+  }
+}
+</script>
+
+</body>
+</html>
